@@ -282,17 +282,6 @@ type FakeParticipant struct {
 	isRecorderReturnsOnCall map[int]struct {
 		result1 bool
 	}
-	IsSubscribedToStub        func(livekit.ParticipantID) bool
-	isSubscribedToMutex       sync.RWMutex
-	isSubscribedToArgsForCall []struct {
-		arg1 livekit.ParticipantID
-	}
-	isSubscribedToReturns struct {
-		result1 bool
-	}
-	isSubscribedToReturnsOnCall map[int]struct {
-		result1 bool
-	}
 	MigrateStateStub        func() types.MigrateState
 	migrateStateMutex       sync.RWMutex
 	migrateStateArgsForCall []struct {
@@ -2001,67 +1990,6 @@ func (fake *FakeParticipant) IsRecorderReturnsOnCall(i int, result1 bool) {
 	}{result1}
 }
 
-func (fake *FakeParticipant) IsSubscribedTo(arg1 livekit.ParticipantID) bool {
-	fake.isSubscribedToMutex.Lock()
-	ret, specificReturn := fake.isSubscribedToReturnsOnCall[len(fake.isSubscribedToArgsForCall)]
-	fake.isSubscribedToArgsForCall = append(fake.isSubscribedToArgsForCall, struct {
-		arg1 livekit.ParticipantID
-	}{arg1})
-	stub := fake.IsSubscribedToStub
-	fakeReturns := fake.isSubscribedToReturns
-	fake.recordInvocation("IsSubscribedTo", []interface{}{arg1})
-	fake.isSubscribedToMutex.Unlock()
-	if stub != nil {
-		return stub(arg1)
-	}
-	if specificReturn {
-		return ret.result1
-	}
-	return fakeReturns.result1
-}
-
-func (fake *FakeParticipant) IsSubscribedToCallCount() int {
-	fake.isSubscribedToMutex.RLock()
-	defer fake.isSubscribedToMutex.RUnlock()
-	return len(fake.isSubscribedToArgsForCall)
-}
-
-func (fake *FakeParticipant) IsSubscribedToCalls(stub func(livekit.ParticipantID) bool) {
-	fake.isSubscribedToMutex.Lock()
-	defer fake.isSubscribedToMutex.Unlock()
-	fake.IsSubscribedToStub = stub
-}
-
-func (fake *FakeParticipant) IsSubscribedToArgsForCall(i int) livekit.ParticipantID {
-	fake.isSubscribedToMutex.RLock()
-	defer fake.isSubscribedToMutex.RUnlock()
-	argsForCall := fake.isSubscribedToArgsForCall[i]
-	return argsForCall.arg1
-}
-
-func (fake *FakeParticipant) IsSubscribedToReturns(result1 bool) {
-	fake.isSubscribedToMutex.Lock()
-	defer fake.isSubscribedToMutex.Unlock()
-	fake.IsSubscribedToStub = nil
-	fake.isSubscribedToReturns = struct {
-		result1 bool
-	}{result1}
-}
-
-func (fake *FakeParticipant) IsSubscribedToReturnsOnCall(i int, result1 bool) {
-	fake.isSubscribedToMutex.Lock()
-	defer fake.isSubscribedToMutex.Unlock()
-	fake.IsSubscribedToStub = nil
-	if fake.isSubscribedToReturnsOnCall == nil {
-		fake.isSubscribedToReturnsOnCall = make(map[int]struct {
-			result1 bool
-		})
-	}
-	fake.isSubscribedToReturnsOnCall[i] = struct {
-		result1 bool
-	}{result1}
-}
-
 func (fake *FakeParticipant) MigrateState() types.MigrateState {
 	fake.migrateStateMutex.Lock()
 	ret, specificReturn := fake.migrateStateReturnsOnCall[len(fake.migrateStateArgsForCall)]
@@ -3661,8 +3589,6 @@ func (fake *FakeParticipant) Invocations() map[string][][]interface{} {
 	defer fake.isReadyMutex.RUnlock()
 	fake.isRecorderMutex.RLock()
 	defer fake.isRecorderMutex.RUnlock()
-	fake.isSubscribedToMutex.RLock()
-	defer fake.isSubscribedToMutex.RUnlock()
 	fake.migrateStateMutex.RLock()
 	defer fake.migrateStateMutex.RUnlock()
 	fake.negotiateMutex.RLock()
