@@ -4,8 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/livekit/protocol/livekit"
 	"github.com/stretchr/testify/require"
+
+	"github.com/livekit/protocol/livekit"
 
 	"github.com/livekit/livekit-server/pkg/routing/selector"
 )
@@ -16,6 +17,7 @@ var (
 		Stats: &livekit.NodeStats{
 			UpdatedAt:       time.Now().Unix(),
 			NumCpus:         1,
+			CpuLoad:         0.1,
 			LoadAvgLast1Min: 0.0,
 		},
 	}
@@ -25,6 +27,7 @@ var (
 		Stats: &livekit.NodeStats{
 			UpdatedAt:       time.Now().Unix(),
 			NumCpus:         1,
+			CpuLoad:         0.99,
 			LoadAvgLast1Min: 2.0,
 		},
 	}
